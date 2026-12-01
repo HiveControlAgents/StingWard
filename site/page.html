@@ -29,9 +29,9 @@ ${alternates}
 
 <header class="top" id="top">
   <a class="brand" href="./" aria-label="Stingward"><img src="${root}assets/logo.svg" alt="" width="26" height="26"><span>Stingward</span></a>
-  <nav class="nav" id="menu" aria-label="${nav_label}">${nav_links}<a class="nav__link" href="${repo}">${nav_github}</a><a class="nav__link nav__install" href="#where">${front_tab}</a></nav>
+  <nav class="nav" id="menu" aria-label="${nav_label}">${nav_links}<a class="nav__link" href="${repo}">${nav_github}</a><a class="nav__link nav__install" href="#audit">${audit_buy}</a></nav>
   <nav class="lang" aria-label="${lang_label}">${languages}</nav>
-  <a class="button button--small top__act" href="#where">${front_tab}</a>
+  <a class="button button--small top__act" href="#audit">${audit_buy}</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="menu">${menu}</button>
 </header>
 
@@ -41,8 +41,10 @@ ${alternates}
   <h1 class="hero__title" data-hooks="${hero_hooks}">${hero_h1}</h1>
   <div class="hero__words">
     <p class="hero__lead">${hero_lead}</p>
+    <div class="hero__act">${hero_button}<a href="${sample_ai_href}">${report_sample}</a></div>
+    <p class="hero__guarantee"><a href="refund/">${guarantee}</a></p>
+    <p class="hero__free">${hero_free}</p>
     <div class="install"><code class="install__cmd">pipx install stingward</code>${hero_copy}</div>
-    <p class="hero__alt">${hero_alt} <a href="${sample_ai_href}">${report_sample}</a></p>
     <p class="hero__more">${hero_more} <a href="${repo}">${hero_source}</a></p>
   </div>
   <section class="report" id="report" aria-labelledby="report-h">
@@ -73,6 +75,7 @@ ${report_panels}
   <div class="audit__offer">
     <p class="figure audit__figure" data-reveal><span class="figure__cur">${audit_currency}</span><span class="figure__num">${audit_price}</span><span class="figure__per">${audit_per}</span></p>
     ${audit_note}
+    <p class="audit__guarantee" data-reveal><a href="refund/">${guarantee}</a></p>
     <div class="audit__act">${audit_button}<a href="${sample_ai_href}">${report_sample}</a></div>
   </div>
   </div>

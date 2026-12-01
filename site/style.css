@@ -158,14 +158,19 @@ mark { background: none; color: inherit; }
   display: flex; align-items: center; min-height: 48px; padding: 0 18px;
   background: var(--surface); font-size: 15px; white-space: nowrap;
 }
-.hero__alt { margin-top: 24px; max-width: 40ch; text-wrap: pretty; }
-.hero__alt a {
-  font-weight: 600; white-space: nowrap;
-  text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; transition: color 160ms ease;
+.hero__act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
+.hero__act a:not(.button), .hero__guarantee a {
+  font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px;
+  transition: color 160ms ease;
 }
+.hero__act a:not(.button) { font-size: var(--step-small); white-space: nowrap; }
+.hero__guarantee { margin-top: 16px; max-width: 40ch; font-size: var(--step-small); text-wrap: pretty; }
+.hero__guarantee a { font-weight: 500; color: var(--ink); }
 @media (hover: hover) and (pointer: fine) {
-  .hero__alt a:hover { color: var(--accent); }
+  .hero__act a:not(.button):hover, .hero__guarantee a:hover { color: var(--accent); }
 }
+.hero__free { margin-top: 36px; color: var(--muted); font-size: var(--step-small); }
+.hero__free + .install { margin-top: 10px; }
 .hero__more { margin-top: 18px; max-width: 42ch; color: var(--muted); font-size: var(--step-small); }
 .hero__more a { color: var(--ink); }
 
@@ -456,6 +461,8 @@ mark { background: none; color: inherit; }
 .sheet figcaption { margin-top: 14px; font-size: var(--step-small); font-weight: 500; }
 .audit__figure .figure__per { font-weight: 500; }
 .audit__note { margin-top: 12px; max-width: 34ch; font-size: var(--step-small); line-height: 1.45; text-wrap: pretty; }
+.audit__guarantee { margin-top: 12px; max-width: 34ch; font-size: var(--step-small); font-weight: 600; line-height: 1.45; text-wrap: pretty; }
+.audit__guarantee a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .audit__act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; }
 .audit__act a:not(.button), .soon__act a:not(.button) { font-size: var(--step-small); font-weight: 600; text-decoration-thickness: 2px; }
 .audit .button { background: var(--accent-ink); color: var(--accent); }

@@ -332,7 +332,7 @@ class Page:
     # ---------------------------------------------------------------- top of the page
 
     def nav(self):
-        targets = ["#audit", "#why", "#finds", "#price"]
+        targets = ["#audit", "#why", "#finds", "#price", "#where"]
         return "".join(f'<a class="nav__link" href="{href}">{e(name)}</a>' for href, name in zip(targets, self.t["tabs"]))
 
     def languages(self):
@@ -536,6 +536,8 @@ class Page:
         else:  # not on sale yet: the button takes the visitor to the waitlist instead
             audit = offer(urls["audit_waitlist"], t["audit_waitlist"], t["soon"], buy=True)
         return {"audit_button": audit,
+                # the first screen sells the report too: the same button, with the hero's own words
+                "hero_button": offer(urls["audit_checkout"], t["hero_buy"], t["soon"], buy=True),
                 "soon_button": offer(urls["team_waitlist"], t["soon_button"], t["soon"]),
                 "audit_gets": "\n".join(f"<li>{e(x)}</li>" for x in t["audit_gets"]),
                 "audit_not": "\n".join(f"<li>{e(x)}</li>" for x in t["audit_not"])}
@@ -582,7 +584,7 @@ class Page:
         values.update({
             "root": self.root, "url": URL, "repo": REPO, "version": __version__,
             "canonical": address(PAGE_DIR[self.lang]), "alternates": alternates(PAGE_DIR),
-            "languages": self.languages(), "nav_links": self.nav(), "front_tab": e(t["tabs"][4]),
+            "languages": self.languages(), "nav_links": self.nav(),
             "why_facts": self.why(), "report_pages": self.pages(),
             "hero_h1": "".join(f'<span class="line"><span>{e(line)}</span></span>' for line in t["hero_h1"]),
             "hero_hooks": e(json.dumps(t["hero_hooks"], ensure_ascii=False)),

@@ -438,10 +438,15 @@ class Site(unittest.TestCase):
             with self.subTest(lang=lang):
                 order = [page.index(f'id="{id_}"') for id_ in ("report", "audit", "why", "how", "finds", "where", "price", "run")]
                 self.assertEqual(order, sorted(order))
-                # and the first screen points at the paid sample for those who don't use a terminal
-                alt = page.split('<p class="hero__alt">', 1)[1].split("</p>", 1)[0]
-                self.assertIn(html.escape(text[lang]["hero_alt"]), alt)
-                self.assertIn(f'<a href="{ {"en": "example/full/", "pt": "exemplo/completo/"}[lang] }">', alt)
+                # and the first screen sells the report before the free tool: its button, the paid sample and the
+                # guarantee come before the install command
+                t, checkout = text[lang], text["links"]["audit_checkout"][lang]
+                act = page.split('<div class="hero__act">', 1)[1].split("</div>", 1)[0]
+                self.assertIn(f'<a class="button" href="{checkout}" data-buy>{html.escape(t["hero_buy"])}</a>', act)
+                self.assertIn(f'<a href="{ {"en": "example/full/", "pt": "exemplo/completo/"}[lang] }">', act)
+                self.assertIn(f'<p class="hero__guarantee"><a href="refund/">{html.escape(t["guarantee"])}</a></p>', page)
+                self.assertLess(page.index('class="hero__act"'), page.index('class="install"'))
+                self.assertLess(page.index('class="hero__guarantee"'), page.index('class="install"'))
 
     def test_small_screens_get_a_menu_with_every_section(self):
         with open(os.path.join(SITE, "app.js"), encoding="utf-8") as fh:
@@ -456,23 +461,26 @@ class Site(unittest.TestCase):
                 for target in ("#audit", "#why", "#finds", "#price", "#where"):
                     self.assertIn(f'href="{target}"', nav)
 
-    def test_the_first_screen_shows_a_different_hook_on_each_visit(self):
-        """The page is built with the first hook, the one shown without the script; app.js picks one of data-hooks on
-        each visit, or hook N from ?hook=N. Every hook was measured in the browser on two lines from 360 to 1440px,
-        with 16 characters the longest line; a longer one has to be measured first."""
+    def test_the_first_screen_states_the_offer_and_keeps_hooks_for_ads(self):
+        """The page always shows hero_h1, which states the offer and its price; the script does not pick a random
+        hook. ?hook=N shows hook N of data-hooks, for a video or an ad that quotes it. Every headline was measured in
+        the browser on two lines from 360 to 1440px, with 16 characters the longest line; a longer one has to be
+        measured first."""
         with open(os.path.join(SITE, "app.js"), encoding="utf-8") as fh:
             script = fh.read()
         self.assertIn("dataset.hooks", script)
         self.assertIn('get("hook")', script)
+        self.assertNotIn("Math.random", script)
         for lang, page in self.pages.items():
             with self.subTest(lang=lang):
                 text = _text()[lang]
                 hooks = text["hero_hooks"]
-                self.assertEqual(hooks[0], text["hero_h1"])
+                self.assertIn(text["audit_price"], " ".join(text["hero_h1"]))
                 self.assertEqual(len({tuple(hook) for hook in hooks}), len(hooks))
-                found = re.search(r'<h1 class="hero__title" data-hooks="([^"]+)">', page)
+                found = re.search(r'<h1 class="hero__title" data-hooks="([^"]+)">(.*?)</h1>', page)
                 self.assertEqual(json.loads(html.unescape(found.group(1))), hooks)
-                for hook in hooks:
+                self.assertEqual(re.findall(r"<span>([^<]+)</span>", found.group(2)), [html.escape(x) for x in text["hero_h1"]])
+                for hook in hooks + [text["hero_h1"]]:
                     self.assertEqual(len(hook), 2, hook)
                     for line in hook:
                         self.assertLessEqual(len(line), 16, line)

@@ -11,7 +11,7 @@
     "nav_github": "GitHub",
     "lang_label": "Idioma",
     "nav_label": "Seções",
-    "hero_h1": ["Você cria.", "Quem confere?"],
+    "hero_h1": ["Um raio-X do seu", "app por R$ 99"],
     "hero_hooks": [
       ["Você cria.", "Quem confere?"],
       ["A IA escreveu.", "Quem leu?"],
@@ -33,7 +33,7 @@
       ["Rápido para", "lançar e vazar"],
       ["Funciona.", "Está trancado?"]
     ],
-    "hero_lead": "Com IA, qualquer um publica um app, uma skill ou um servidor MCP sem saber o que é vulnerabilidade. O\u00a0Stingward acha as brechas e diz como fechar.",
+    "hero_lead": "Mande o código do seu app e receba em minutos um PDF em português simples: cada brecha, por que importa e como fechar. Depois de corrigir, uma nova verificação é grátis.",
     "tabs": ["Relatório", "Por que existe", "O que pega", "Código aberto", "Instalar"],
     "menu": "Menu",
     "copy": "Copiar",
@@ -41,7 +41,9 @@
     "copy_failed": "Selecione e copie",
     "hero_more": "Também roda com npx stingward, como plugin do Claude Code e do Codex e como GitHub Action.",
     "hero_source": "Ver o código",
-    "hero_alt": "Não usa terminal? O relatório de R$ 99 explica tudo em palavras simples.",
+    "hero_buy": "Quero meu relatório",
+    "guarantee": "Garantia de 15 dias: peça seu dinheiro de volta em até 15 dias depois de pagar.",
+    "hero_free": "Sabe usar o terminal? A ferramenta é grátis:",
 
     "why_h2": "Funcionar não é estar seguro",
     "why_p": "A IA escreve o código, escolhe as versões dos pacotes e monta a configuração. Ela faz funcionar, mas não avisa o que deixou aberto, e quem publica muitas vezes nunca ouviu falar em CVE, RLS ou chave exposta. Você não precisa virar especialista: o Stingward lê o projeto e explica, sem jargão, o que está errado e como resolver.",
@@ -150,7 +152,7 @@
       "Plano de correção em ordem, com o esforço de cada item",
       "Revisão automática de cada achado, sem os alarmes falsos",
       "Uma nova verificação grátis da versão corrigida, em até 30 dias",
-      "Reembolso total e automático se o relatório não ficar pronto em 24 horas",
+      "Garantia de 15 dias: peça o dinheiro de volta em até 15 dias depois de pagar", "Reembolso total e automático se o relatório não ficar pronto em 24 horas",
       "Seu código apagado assim que o relatório fica pronto"
     ],
     "audit_not_h": "O que não cobre",
@@ -170,6 +172,7 @@
     "faq_h2": "Perguntas",
     "faq": [
       ["Preciso entender de segurança para usar?", "Não. Cada problema vem explicado em linguagem simples: o que é, onde está, por que importa e o que fazer. A nota de A a F resume tudo."],
+      ["E se eu não gostar do relatório?", "Peça o dinheiro de volta em até 15 dias depois de pagar e você recebe o valor inteiro. O pagamento e o reembolso passam pela Hotmart. Se o relatório não ficar pronto em 24 horas, ou se não conseguirmos fazê-lo, o reembolso é automático e você não precisa pedir."],
       ["Meu código sai da minha máquina?", "Com a ferramenta, não. Só o nome e a versão dos pacotes saem, para api.osv.dev, www.cisa.gov, api.first.org e services.nvd.nist.gov, e as respostas ficam em cache por algumas horas. O relatório pago roda no nosso servidor: o código é apagado assim que o relatório fica pronto, e a revisão automática só vê algumas linhas mascaradas em volta de cada achado."],
       ["Relatório limpo quer dizer que está seguro?", "Não. Quer dizer que os erros mais comuns não estão lá. O Stingward é uma primeira linha rápida, não um teste de invasão."],
       ["O que o relatório pago tem a mais?", "A ferramenta é a mesma e continua gratuita. No relatório pago, uma revisão automática confere cada achado e tira os alarmes falsos, e você recebe em minutos o PDF com o plano de correção. Depois de corrigir, uma nova verificação é grátis."],
@@ -220,7 +223,7 @@
     "nav_github": "GitHub",
     "lang_label": "Language",
     "nav_label": "Sections",
-    "hero_h1": ["You build it.", "Who checks it?"],
+    "hero_h1": ["An X-ray of your", "app for $29"],
     "hero_hooks": [
       ["You build it.", "Who checks it?"],
       ["AI wrote it.", "Who read it?"],
@@ -242,7 +245,7 @@
       ["Shipped fast.", "Leaked faster."],
       ["It works.", "Is it locked?"]
     ],
-    "hero_lead": "With AI, anyone can ship an app, a skill or an MCP server without knowing what a vulnerability is. Stingward finds the holes and shows how to close them.",
+    "hero_lead": "Send your app's code and get a PDF in plain English, in minutes: every security hole, why it matters and how to close it. After you fix it, one new check is free.",
     "tabs": ["Report", "Why it exists", "What it finds", "Open source", "Install"],
     "menu": "Menu",
     "copy": "Copy",
@@ -250,7 +253,9 @@
     "copy_failed": "Select and copy",
     "hero_more": "It also runs via npx stingward, as a Claude Code or Codex plugin and as a GitHub Action.",
     "hero_source": "See the code",
-    "hero_alt": "Don't use a terminal? The $29 report explains it all in plain words.",
+    "hero_buy": "Get my report",
+    "guarantee": "15-day guarantee: ask for your money back within 15 days of paying.",
+    "hero_free": "Use a terminal? The tool is free:",
 
     "why_h2": "Working isn't the same as safe",
     "why_p": "AI writes the code, picks the package versions and sets up the config. It gets things working, but it doesn't tell you what it left open, and whoever ships the project has often never heard of a CVE, RLS or an exposed key. You don't need to become an expert: Stingward reads the project and explains, without jargon, what's wrong and how to fix it.",
@@ -359,7 +364,7 @@
       "A step-by-step remediation plan, with an effort estimate for each item",
       "An automatic review of every finding, with false alarms set aside",
       "One free new check of the fixed version, within 30 days",
-      "A full refund, automatically, if the report isn't ready in 24 hours",
+      "A 15-day guarantee: ask for your money back within 15 days of paying", "A full refund, automatically, if the report isn't ready in 24 hours",
       "Your code deleted as soon as the report is ready"
     ],
     "audit_not_h": "What it doesn't cover",
@@ -379,6 +384,7 @@
     "faq_h2": "Questions",
     "faq": [
       ["Do I need to know about security to use it?", "No. Each problem is explained in plain language: what it is, where it is, why it matters and what to do. The A to F grade sums it all up."],
+      ["What if I'm not happy with the report?", "Ask for your money back within 15 days of paying and you get the full amount. Payment and refunds go through Hotmart. If the report isn't ready in 24 hours, or we can't make it, the refund is automatic and you don't need to ask."],
       ["Does my code leave my machine?", "Not with the tool. Only package names and versions are sent, to api.osv.dev, www.cisa.gov, api.first.org and services.nvd.nist.gov, and the responses are cached for a few hours. The paid report runs on our server: the code is deleted as soon as the report is ready, and the automatic review sees only a few masked lines around each finding."],
       ["Does a clean report mean I'm secure?", "No. It means the most common mistakes aren't there. Stingward is a quick first check, not a penetration test."],
       ["What does the paid report add?", "It's the same tool, and it stays free. In the paid report, an automatic review goes over every finding and sets false alarms aside, and in minutes you get the PDF with the remediation plan. After you fix things, one new check is free."],
