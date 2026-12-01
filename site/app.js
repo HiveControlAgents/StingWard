@@ -3,27 +3,18 @@
 // file every report and every preview is on the page, one after another, and the menu's links sit in a row under the
 // bar.
 
-// The headline of the first screen: one of the hooks in data-hooks, a different one on each visit. The page is built
-// with the first, so that one shows without this script; ?hook=N (from 1) shows hook N, for a video or an ad that
-// quotes it. The list only grows at the end, so a number keeps its hook.
+// The headline of the first screen: the page is built with the one that states the offer, the same on every visit.
+// ?hook=N (from 1) shows hook N of data-hooks instead, for a video or an ad that quotes it. The list only grows at
+// the end, so a number keeps its hook.
 (() => {
   const title = document.querySelector(".hero__title[data-hooks]");
   const lines = title ? title.querySelectorAll(".line > span") : [];
+  const asked = Number(new URLSearchParams(location.search).get("hook"));
+  if (!Number.isInteger(asked) || asked < 1 || lines.length !== 2) return;
   let hooks = [];
   try { hooks = JSON.parse(title.dataset.hooks); } catch (_) { return; }
-  if (!Array.isArray(hooks) || !hooks.length || lines.length !== 2) return;
-  const asked = Number(new URLSearchParams(location.search).get("hook"));
-  let index;
-  if (Number.isInteger(asked) && asked >= 1 && asked <= hooks.length) {
-    index = asked - 1;
-  } else {
-    let last = -1;
-    try { const saved = localStorage.getItem("sw-hook"); if (saved !== null) last = Number(saved); } catch (_) {}
-    index = Math.floor(Math.random() * hooks.length);
-    if (hooks.length > 1 && index === last) index = (index + 1) % hooks.length;
-    try { localStorage.setItem("sw-hook", String(index)); } catch (_) {}
-  }
-  hooks[index].forEach((text, i) => { lines[i].textContent = text; });
+  if (!Array.isArray(hooks) || asked > hooks.length) return;
+  hooks[asked - 1].forEach((text, i) => { lines[i].textContent = text; });
 })();
 
 (() => {
